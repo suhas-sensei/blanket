@@ -1,0 +1,32 @@
+1. turborepo - manages large monorepos efficiently
+               both fe and be use the same types as they share packages, parallel task execution, build caching
+
+2. fasitfy - backend server framework, its job is to recieve requests, process them and send responses
+
+            POST /auth/login
+                    ↓
+            Fastify receives request
+                    ↓
+            Prisma Client checks user table
+                    ↓
+            PostgreSQL returns data
+                    ↓
+            Fastify returns JWT
+
+3. redis - for short term storage, used for verifying otp
+
+4. jwt - a signed digital identity card for the user.
+
+        It contains:
+
+        who the user is
+        when they logged in
+        when the token expires
+        proof that YOUR backend created it
+
+5. Zod is a validation library for checking whether incoming data matches the format your backend expects.
+
+    In simple terms:
+
+    Zod checks:
+    "Did the client send valid data?"
